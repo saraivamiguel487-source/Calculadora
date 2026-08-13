@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Valores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <nav class="area-navegação">
+            <img class="logo" src="" alt="logo" width="100px">
+            <ul>
+                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i></a></li>
+                <li><a class="icones" href="conversor.html"><i class="fa solid fa-calculator"></i></a></li>
+                <li><a class="icones" href="cadastro.html"><i class="fa-solid fa-cart-user"></i></a></li>
+                <li><a class="icones" href="login.html"><i class="fa-solid fa-cart-user"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="area-conversor">
+            <h1>Conversor de Valores</h1>
+            <p>Bem-vindo ao Conversor de Valores! Esta ferramenta permite que você converta valores de uma moeda para outra de forma rápida e precisa. Insira o valor em Real (R$) e clique no botão para ver o equivalente em Dólar (US$). Aproveite a praticidade do nosso conversor!</p>
+        </section>
+    <form id="conversorForm">
+        <label for="valorOriginal">Valor em Real (R$):</label>
+        <input type="number" id="valorOriginal" placeholder="Digite o valor" step="0.01">
+        
+        <button type="button" onclick="converterValor()">Converter</button>
+    </form>
+
+    <p>Valor convertido em Dólar (US$): <span id="resultado">0.00</span></p>
+
+    <script>
+        function converterValor() {
+            // Pega o valor digitado no input
+            let valor = document.getElementById('valorOriginal').value;
+            
+            // Define uma taxa de conversão fictícia (ex: 1 Dólar = 5.00 Reais)
+            let taxaConversao = 5.00;
+            
+            // Calcula o novo valor
+            let valorConvertido = valor / taxaConversao;
+            
+            // Exibe o resultado formatado com 2 casas decimais
+            document.getElementById('resultado').innerText = valorConvertido.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
